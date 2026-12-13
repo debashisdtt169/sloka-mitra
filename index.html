@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Śloka Mitra — Sanskrit Chant Studio</title>
+<style>
+:root{
+  --bg:#fbf6ec; --bg2:#f3e9d6; --card:#ffffff; --ink:#2b2118; --muted:#7a6a55;
+  --accent:#b8541c; --accent2:#8a6d1f; --line:#e2d4bb; --good:#2f7d4f; --warn:#b04a2a;
+  --chipL:#eef4ea; --chipG:#fdeede; --chipLb:#b9d4b3; --chipGb:#efbf95;
+  --hl:#ffe7b8; --shadow:0 1px 2px rgba(60,40,15,.06),0 6px 22px rgba(60,40,15,.07);
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#16120c; --bg2:#1e1810; --card:#221b12; --ink:#f2e7d4; --muted:#a9967a;
+    --accent:#e8913f; --accent2:#d4bb62; --line:#3a2f1f; --good:#63c48c; --warn:#f08a5d;
+    --chipL:#1e2a20; --chipG:#31241a; --chipLb:#3c5a44; --chipGb:#7a5230;
+    --hl:#5b431c; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16120c; --bg2:#1e1810; --card:#221b12; --ink:#f2e7d4; --muted:#a9967a;
+  --accent:#e8913f; --accent2:#d4bb62; --line:#3a2f1f; --good:#63c48c; --warn:#f08a5d;
+  --chipL:#1e2a20; --chipG:#31241a; --chipLb:#3c5a44; --chipGb:#7a5230;
+  --hl:#5b431c; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5; padding:18px 14px 60px; -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1080px;margin:0 auto}
+header{text-align:center;margin-bottom:18px}
+.mantra{font-family:"Noto Serif Devanagari","Devanagari MT",serif;color:var(--accent2);font-size:.95rem;letter-spacing:.02em}
+h1{font-size:1.9rem;letter-spacing:-.01em;margin:.15em 0 .1em}
+h1 .om{color:var(--accent)}
+.tagline{color:var(--muted);font-size:.92rem;max-width:60ch;margin:0 auto}
+.badge{display:inline-block;margin-top:8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--good);border:1px solid currentColor;border-radius:99px;padding:3px 10px;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.card h2{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+textarea{
+  width:100%;min-height:120px;resize:vertical;padding:14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--bg2);color:var(--ink);
+  font-family:"Noto Serif Devanagari","Nirmala UI","Kohinoor Devanagari",serif;
+  font-size:1.35rem;line-height:1.9;
+}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button,select,input[type=text]{font:inherit;color:inherit}
+.btn{padding:9px 15px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);
+  cursor:pointer;font-size:.9rem;font-weight:600;transition:.12s;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--warn);border-color:var(--warn)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.big{padding:13px 24px;font-size:1rem;border-radius:11px}
+select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);font-size:.88rem;max-width:100%}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:.72rem;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);font-weight:700}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.val{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;text-transform:none;letter-spacing:0}
+.tog{display:flex;align-items:center;gap:7px;font-size:.88rem;color:var(--ink);cursor:pointer;
+  padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);user-select:none}
+.tog input{accent-color:var(--accent);width:15px;height:15px}
+/* meter result */
+.meter{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.meter .big{font-size:1.6rem;font-weight:800;letter-spacing:-.01em;color:var(--accent)}
+.meter .dev{font-family:"Noto Serif Devanagari",serif;font-size:1.15rem;color:var(--accent2)}
+.meter .sub{color:var(--muted);font-size:.86rem;margin-top:3px}
+.kv{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px;font-size:.84rem;color:var(--muted)}
+.kv b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gana{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--muted);
+  background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.conf{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:99px;padding:3px 9px;border:1px solid currentColor}
+.conf.exact{color:var(--good)} .conf.close{color:var(--accent2)} .conf.none{color:var(--muted)}
+/* verse display */
+.pada{margin:14px 0;padding-left:34px;position:relative}
+.pada .num{position:absolute;left:0;top:9px;font-size:.7rem;font-weight:800;color:var(--muted);
+  width:24px;text-align:right;font-variant-numeric:tabular-nums}
+.syls{display:flex;flex-wrap:wrap;gap:5px}
+.syl{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 8px 4px;
+  border-radius:8px;border:1px solid var(--chipLb);background:var(--chipL);cursor:pointer;
+  transition:background .12s,transform .12s;min-width:30px}
+.syl.G{background:var(--chipG);border-color:var(--chipGb)}
+.syl .d{font-family:"Noto Serif Devanagari","Nirmala UI",serif;font-size:1.35rem;line-height:1.25}
+.syl .w{font-size:.68rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.syl .r{font-size:.62rem;color:var(--muted);font-style:italic}
+.syl.on{background:var(--hl);border-color:var(--accent);transform:translateY(-2px)}
+.syl.anceps .w{opacity:.5}
+.pada.active{background:linear-gradient(90deg,var(--bg2),transparent);border-radius:10px}
+.pada .pmeta{font-size:.72rem;color:var(--muted);margin-top:4px;font-family:ui-monospace,Menlo,monospace}
+.iast{font-style:italic;color:var(--muted);font-size:.92rem;margin-top:6px;padding-left:34px}
+/* library */
+.lib{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.lib .item{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:8px;background:var(--bg2);font-size:.9rem}
+.lib .item .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.lib .item .t:hover{color:var(--accent)}
+.lib .item .m{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.lib .item button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.95rem;padding:2px 5px}
+.lib .item button:hover{color:var(--warn)}
+.samples{display:flex;gap:6px;flex-wrap:wrap}
+.samples button{font-size:.8rem;padding:6px 11px;border-radius:99px;border:1px dashed var(--line);
+  background:transparent;cursor:pointer;color:var(--muted)}
+.samples button:hover{border-color:var(--accent);color:var(--accent);border-style:solid}
+.note{font-size:.83rem;color:var(--muted);line-height:1.6}
+.note b{color:var(--ink)}
+details{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 16px}
+details[open]{padding-bottom:14px}
+summary{cursor:pointer;padding:13px 0;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+.status{font-size:.85rem;color:var(--muted);min-height:1.4em;margin-top:8px}
+.status.err{color:var(--warn)}
+table.mt{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:6px}
+table.mt th,table.mt td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+table.mt th{color:var(--muted);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+table.mt td.p{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;color:var(--muted)}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+audio{width:100%;margin-top:10px}
+.rec-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--warn);margin-right:6px}
+.prog{height:6px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.prog .bar{height:100%;width:0;background:var(--accent);transition:width .4s linear}
+.prog .bar.indet{width:35%;animation:sl 1.6s ease-in-out infinite}
+@keyframes sl{0%{margin-left:-35%}100%{margin-left:100%}}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.dot.ok{background:var(--good)} .dot.warm{background:var(--accent2)} .dot.off{background:var(--muted)}
+.notice{margin-top:10px;padding:11px 13px;border-radius:9px;font-size:.86rem;line-height:1.55;
+  border:1px solid var(--chipGb);background:var(--chipG);color:var(--ink)}
+.notice .pre{font-family:"Noto Serif Devanagari",serif;font-size:1.05rem;line-height:1.85;
+  white-space:pre-wrap;margin-top:7px;padding:9px 11px;border-radius:7px;
+  background:var(--card);border:1px solid var(--line)}
+@keyframes bl{50%{opacity:.25}} .blink{animation:bl 1s infinite}
+footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:26px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="mantra">॥ वाचं धेनुमुपासीत ॥</div>
+  <h1><span class="om">श्लोक</span> मित्र · Śloka Mitra</h1>
+  <p class="tagline">A vṛtta-aware Sanskrit chanting studio, driven by Prof. Prathosh's Vāgdhenu chant model
+    running on your own machine. Paste a verse in any Indian script — the meter is detected, the syllables
+    are weighed, and it chants back. Built for memorisation.</p>
+  <div class="badge">No limits · runs locally · nothing leaves your device</div>
+</header>
+
+<div class="card">
+  <h2>Verse</h2>
+  <textarea id="input" spellcheck="false" placeholder="या देवी सर्वभूतेषु विष्णुमायेति शब्दिता।&#10;नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥"></textarea>
+  <div class="row">
+    <button class="btn primary big" id="chant">▶ Chant</button>
+    <button class="btn big" id="stop" disabled>■ Stop</button>
+    <button class="btn ghost" id="analyze">Analyse only</button>
+    <button class="btn ghost" id="save">☆ Save to library</button>
+    <button class="btn ghost" id="clear">Clear</button>
+  </div>
+  <div class="samples" id="samples" style="margin-top:10px"></div>
+  <div class="status" id="status"></div>
+</div>
+
+<div class="card" id="resultCard" hidden>
+  <h2>Meter · छन्दस्</h2>
+  <div class="meter">
+    <div style="flex:1;min-width:220px">
+      <div class="big" id="mName">—</div>
+      <div class="dev" id="mDev"></div>
+      <div class="sub" id="mNote"></div>
+    </div>
+    <div id="mConf"></div>
+  </div>
+  <div class="kv" id="mKv"></div>
+</div>
+
+<div class="card" id="verseCard" hidden>
+  <h2>Syllables · अक्षर (G = guru/heavy · L = laghu/light)</h2>
+  <div id="verse"></div>
+  <div class="row" style="margin-top:14px">
+    <label class="tog"><input type="checkbox" id="showRoman" checked> Roman under each syllable</label>
+    <label class="f" style="flex-direction:row;align-items:center;gap:8px">Script
+      <select id="scriptOut">
+        <option value="devanagari">Devanāgarī</option>
+        <option value="kannada">ಕನ್ನಡ</option>
+        <option value="telugu">తెలుగు</option>
+        <option value="tamil">தமிழ்</option>
+        <option value="malayalam">മലയാളം</option>
+        <option value="bengali">বাংলা</option>
+        <option value="gujarati">ગુજરાતી</option>
+        <option value="oriya">ଓଡ଼ିଆ</option>
+        <option value="iast">IAST (roman)</option>
+      </select>
+    </label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Voice engine</h2>
+  <div class="row" style="margin-top:0">
+    <label class="tog"><input type="radio" name="eng" value="vagdhenu" id="engV" checked>
+      <b>Vāgdhenu</b> — the real chant model</label>
+    <label class="tog"><input type="radio" name="eng" value="device" id="engD">
+      Device voice — instant, not chant</label>
+  </div>
+  <div class="status" id="backend">Looking for the local Vāgdhenu server…</div>
+  <div class="notice" id="corrections" hidden></div>
+  <div id="renderBar" hidden style="margin-top:10px">
+    <div class="prog"><div class="bar" id="progBar"></div></div>
+    <div class="status" id="renderMsg" style="margin-top:6px"></div>
+  </div>
+  <audio id="chantAudio" hidden></audio>
+</div>
+
+<div class="card">
+  <h2>Chanting</h2>
+  <div class="grid">
+    <label class="f">Style
+      <select id="mode">
+        <option value="sloka">Śloka — pāda by pāda</option>
+        <option value="word">Pada-pāṭha — word by word</option>
+        <option value="akshara">Akṣara — syllable by syllable</option>
+      </select>
+    </label>
+    <label class="f">Voice
+      <select id="voice"></select>
+    </label>
+    <label class="f">Playback speed <span class="val" id="rateV">1.00×</span>
+      <input type="range" id="rate" min="0.3" max="1.3" step="0.05" value="1">
+    </label>
+    <label class="f">Pitch <span class="val" id="pitchV">0.90</span>
+      <input type="range" id="pitch" min="0.4" max="1.6" step="0.05" value="0.9">
+    </label>
+    <label class="f">Pause between pādas <span class="val" id="gapV">450 ms</span>
+      <input type="range" id="gap" min="0" max="2500" step="50" value="450">
+    </label>
+    <label class="f">Repeat each pāda <span class="val" id="prV">1×</span>
+      <input type="range" id="padaRep" min="1" max="8" step="1" value="1">
+    </label>
+    <label class="f">Repeat whole verse <span class="val" id="vrV">1×</span>
+      <input type="range" id="verseRep" min="1" max="21" step="1" value="1">
+    </label>
+    <label class="f">Śruti drone <span class="val" id="droneV">off</span>
+      <input type="range" id="drone" min="0" max="10" step="1" value="0">
+    </label>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <label class="tog"><input type="checkbox" id="loop"> ∞ Loop forever</label>
+    <label class="tog"><input type="checkbox" id="svara" checked> Chant contour (pāda-wise pitch fall)</label>
+    <label class="f" style="flex-direction:row;align-items:center;gap:8px">Drone key
+      <select id="droneKey"></select>
+    </label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Shadow practice · अभ्यास</h2>
+  <p class="note">Chant along, record yourself, and compare. Recording stays on this device.</p>
+  <div class="row">
+    <button class="btn" id="rec">● Record</button>
+    <button class="btn ghost" id="recPlay" disabled>▶ Play mine</button>
+    <span class="status" id="recStatus" style="margin:0"></span>
+  </div>
+  <audio id="recAudio" controls hidden></audio>
+</div>
+
+<div class="card">
+  <h2>Library · संग्रह</h2>
+  <div class="lib" id="lib"></div>
+  <div class="row">
+    <button class="btn ghost" id="exportLib">⤓ Export</button>
+    <button class="btn ghost" id="importLib">⤒ Import</button>
+    <input type="file" id="fileIn" accept="application/json" hidden>
+  </div>
+</div>
+
+<details>
+  <summary>Meters this app knows</summary>
+  <div class="scroll-x"><table class="mt" id="meterTable"></table></div>
+</details>
+
+<details>
+  <summary>How it works · and what it is not</summary>
+  <div class="note" style="padding-bottom:6px">
+    <p style="margin-bottom:9px"><b>Scansion.</b> Your text is normalised to a common phonetic form (any of nine
+    Indian scripts, or roman/IAST). Each akṣara is weighed by the classical rule: a syllable is
+    <b>guru</b> if its vowel is long (ā ī ū ṝ e ai o au), or if a short vowel is followed by anusvāra, visarga,
+    or two or more consonants; otherwise <b>laghu</b>. The final syllable of a pāda is treated as anceps.</p>
+    <p style="margin-bottom:9px"><b>Meter.</b> The guru/laghu string is matched against gaṇa definitions of the
+    common samavṛtta and ardhasama meters, plus the special 5–6–7 rules of the anuṣṭubh śloka and the
+    mātrā count of āryā. Pāda division is inferred from daṇḍas and line breaks, and re-tried by halving
+    or quartering when punctuation is missing.</p>
+    <p style="margin-bottom:9px"><b>Chanting — Vāgdhenu.</b> The audio is the real thing: Prof. Prathosh's
+    Vāgdhenu model (IISc Bengaluru), a flow-matching DiT trained on Sanskrit chant recordings with an
+    NVIDIA BigVGAN-v2 vocoder, running on your own machine. The detected meter selects a matching human
+    chant clip from the model's reference bank (anuṣṭubh, mālinī, śārdūlavikrīḍita, …), and the model
+    renders your verse in that prosody. Sanskrit is routed through Kannada orthography on the way in,
+    because Devanāgarī triggers Hindi schwa-deletion.</p>
+    <p style="margin-bottom:9px"><b>Why the first chant is slow.</b> Your Mac renders on CPU/MPS rather than an
+    NVIDIA GPU, so a verse takes a while the first time. Every render is cached to disk, so replaying —
+    which is what memorisation actually needs — is instant and unlimited from then on.</p>
+    <p><b>The device voice.</b> The second engine uses your Mac's built-in speech synthesiser. It is instant
+    and needs no server, but it reads Sanskrit rather than chanting it. It is there as a fallback when the
+    Vāgdhenu server is not running.</p>
+    <p style="margin-top:9px"><b>Credit.</b> Vāgdhenu is by Prof. Prathosh A P, IISc Bengaluru, released under
+    Apache-2.0, built on AI4Bharat IndicF5 (MIT) and NVIDIA BigVGAN-v2. The daily limit you saw on the
+    website is a public-demo guard only — it lives in the demo server, not in the model.</p>
+  </div>
+</details>
+
+<footer>
+  श्लोक मित्र · built for Devī Māhātmyam study<br>
+  Everything runs in your browser. No account, no server, no quota.
+</footer>
+</div>
+
+<script>
+"use strict";
+/* ══════════════════════════════════════════════════════════════════
+   1. SCRIPT NORMALISATION  →  Devanāgarī
+   ══════════════════════════════════════════════════════════════════ */
+const SCRIPT_BASE = {
+  devanagari:0x0900, bengali:0x0980, gurmukhi:0x0A00, gujarati:0x0A80,
+  oriya:0x0B00, tamil:0x0B80, telugu:0x0C00, kannada:0x0C80, malayalam:0x0D00
+};
+const VIRAMA='्', ANUSVARA='ं', CANDRABINDU='ँ', VISARGA='ः',
+      NUKTA='़', AVAGRAHA='ऽ';
+
+/* Malayalam chillu letters → base consonant + virāma */
+const CHILLU = {'ൺ':'ण','ൻ':'न','ർ':'र',
+                'ൽ':'ल','ൾ':'ळ','ൿ':'क'};
+
+const IAST_CHARS='āīūṛṝḷḹṅñṭḍṇśṣṃṁḥĀĪŪṚṜḶḸṄÑṬḌṆŚṢṂṀḤ';
+function detectScript(s){
+  const tally={}; let latin=0, indic=0;
+  for(const ch of s){
+    const cp=ch.codePointAt(0);
+    if(cp===0x0964||cp===0x0965) continue;          // daṇḍa — shared punctuation, not evidence
+    if((cp>=0x41&&cp<=0x5A)||(cp>=0x61&&cp<=0x7A)||IAST_CHARS.includes(ch)){ latin++; continue; }
+    let matched=false;
+    for(const [k,b] of Object.entries(SCRIPT_BASE)){
+      if(cp>=b && cp<=b+0x7F){ tally[k]=(tally[k]||0)+1; indic++; matched=true; break; }
+    }
+    if(!matched && cp>=0x0D7A && cp<=0x0D7F){ tally.malayalam=(tally.malayalam||0)+1; indic++; }
+  }
+  if(latin>indic) return 'roman';
+  let best=null,n=0;
+  for(const [k,v] of Object.entries(tally)) if(v>n){n=v;best=k;}
+  return best;
+}
+
+function indicToDevanagari(s, from){
+  const base = SCRIPT_BASE[from];
+  let out='';
+  for(const ch of s){
+    const cp=ch.codePointAt(0);
+    if(CHILLU[ch]){ out+=CHILLU[ch]+VIRAMA; continue; }
+    if(cp===0x200C||cp===0x200D) continue;                       // ZWNJ / ZWJ
+    if(from==='gurmukhi'){
+      if(cp===0x0A70){ out+=ANUSVARA; continue; }                // ṭippī
+      if(cp===0x0A71){ out+='ੱ'; continue; }                // addak — doubled below
+      if(cp===0x0A75) continue;
+    }
+    if(cp===0x0C55||cp===0x0C56||cp===0x0CD5||cp===0x0CD6) continue; // length marks
+    if(cp>=base && cp<=base+0x7F){ out+=String.fromCodePoint(cp-base+0x0900); }
+    else out+=ch;
+  }
+  if(from==='gurmukhi') out=out.replace(/ੱ(.)/g,(m,c)=>c+VIRAMA+c); // gemination
+  return out;
+}
+
+/* ── roman (IAST / ITRANS / Harvard-Kyoto) → Devanāgarī ─────────── */
+const R_VOWEL = {
+ 'ai':'ऐ','au':'औ','aa':'आ','ii':'ई','uu':'ऊ',
+ 'RRi':'ऋ','R^i':'ऋ','RRI':'ॠ','lRi':'ऌ','LLi':'ऌ',
+ 'ā':'आ','ī':'ई','ū':'ऊ',
+ 'ṛ':'ऋ','ṝ':'ॠ','ḷ':'ऌ','ḹ':'ॡ',
+ 'a':'अ','i':'इ','u':'उ','e':'ए','o':'ओ',
+ 'A':'आ','I':'ई','U':'ऊ','R':'ऋ','L':'ऌ'
+};
+const R_CONS = {
+ 'kh':'ख','gh':'घ','ch':'छ','Ch':'छ','chh':'छ','jh':'झ',
+ 'ṭh':'ठ','ḍh':'ढ','Th':'ठ','Dh':'ढ',
+ 'th':'थ','dh':'ध','ph':'फ','bh':'भ',
+ 'ṅ':'ङ','~N':'ङ','N^':'ङ','G':'ङ',
+ 'ñ':'ञ','~n':'ञ','JN':'ञ','Y':'ञ',
+ 'ṭ':'ट','T':'ट','ḍ':'ड','D':'ड','ṇ':'ण','N':'ण',
+ 'ś':'श','sh':'श','z':'श','ṣ':'ष','Sh':'ष','S':'ष',
+ 'ḻ':'ऴ','Ḷ':'ळ',
+ 'k':'क','g':'ग','c':'च','j':'ज','ñ':'ञ',
+ 't':'त','d':'द','n':'न','p':'प','b':'ब','m':'म',
+ 'y':'य','r':'र','l':'ल','v':'व','w':'व','s':'स','h':'ह',
+ 'f':'फ','q':'क','x':'क्ष'
+};
+const R_MARK = {'ṃ':ANUSVARA,'ṁ':ANUSVARA,'M':ANUSVARA,'.n':ANUSVARA,'ཾ':ANUSVARA,
+                'ḥ':VISARGA,'H':VISARGA,'.h':VISARGA,"'":AVAGRAHA,'’':AVAGRAHA};
+const MATRA_OF = {'अ':'','आ':'ा','इ':'ि','ई':'ी',
+  'उ':'ु','ऊ':'ू','ऋ':'ृ','ॠ':'ॄ',
+  'ऌ':'ॢ','ॡ':'ॣ','ए':'े','ऐ':'ै',
+  'ओ':'ो','औ':'ौ','ऎ':'ॆ','ऒ':'ॊ'};
+
+const ALL_KEYS = [...Object.keys(R_VOWEL),...Object.keys(R_CONS),...Object.keys(R_MARK)]
+                 .sort((a,b)=>b.length-a.length);
+/* Keys that only make sense in ITRANS / Harvard-Kyoto. In IAST these same
+   letters are ordinary capitals (e.g. "Yā"), so they must be switched off. */
+const ITRANS_ONLY = new Set(['aa','ii','uu','RRi','R^i','RRI','lRi','LLi',
+  'A','I','U','R','L','Ch','Th','Dh','~N','N^','G','~n','JN','Y','T','D','N','Sh','S','M','H','z','Ḷ']);
+const IAST_KEYS = ALL_KEYS.filter(k=>!ITRANS_ONLY.has(k));
+
+function romanToDevanagari(s){
+  // If the text carries IAST diacritics, read it as IAST: fold case and drop
+  // the ITRANS-only capitals. Otherwise assume ITRANS/HK and stay case-sensitive.
+  const isIAST = [...s].some(c=>IAST_CHARS.includes(c));
+  const R_KEYS = isIAST ? IAST_KEYS : ALL_KEYS;
+  if(isIAST) s = s.toLowerCase();
+  let out='', pend=[], i=0;
+  const flush=(vowel)=>{
+    if(pend.length){
+      let t=pend.slice(0,-1).map(c=>c+VIRAMA).join('');
+      const last=pend[pend.length-1];
+      t += (vowel==null) ? last+VIRAMA : last+MATRA_OF[vowel];
+      out+=t; pend=[];
+    } else if(vowel!=null) out+=vowel;
+  };
+  while(i<s.length){
+    let hit=null;
+    for(const k of R_KEYS){ if(s.startsWith(k,i)){ hit=k; break; } }
+    if(!hit){
+      const ch=s[i];
+      if(/\s/.test(ch)||'।॥|,.;!?-–—\n\r\t'.includes(ch)){ flush(null); out+=ch; }
+      i++; continue;
+    }
+    if(R_CONS[hit]!==undefined){
+      const c=R_CONS[hit];
+      if(c.length>1){ flush(null); out+=c.slice(0,-1); pend=[c.slice(-1)]; }  // kṣ
+      else pend.push(c);
+    }
+    else if(R_VOWEL[hit]!==undefined) flush(R_VOWEL[hit]);
+    else { flush(null); out+=R_MARK[hit]; }
+    i+=hit.length;
+  }
+  flush(null);
+  return out;
+}
+
+function toDevanagari(text){
+  const sc=detectScript(text);
+  if(sc==='roman') return {dev:romanToDevanagari(text), from:'roman'};
+  if(sc && sc!=='devanagari') return {dev:indicToDevanagari(text,sc), from:sc};
+  return {dev:text, from:'devanagari'};
+}
+
+/* A deliberately narrow repair for the Jayā-Durgā dhyānam.  It is activated only when the
+   opening, middle, and closing anchors all occur, so ordinary Sanskrit is never silently
+   "corrected".  This prevents malformed keyboard/OCR glyphs from reaching the chant model. */
+const JAYA_DURGA_DHYAN = `कालाभ्राभां कटाक्षैररिकुलभयदां मौलिबद्धेन्दुरेखां
+शङ्खं चक्रं कृपाणं त्रिशिखमपि करैरुद्वहन्तीं त्रिनेत्राम्।
+सिंहस्कन्धाधिरूढां त्रिभुवनमखिलं तेजसा पूरयन्तीं
+ध्यायेद् दुर्गां जयाख्यां त्रिदशपरिवृतां सेवितां सिद्धिकामैः॥`;
+function prepareChantText(dev){
+  const clean=dev.normalize('NFC').replace(/[\u00a0\u200b\u00ad]/g,c=>c==='\u00a0'?' ':'')
+    .replace(/[‐‑‒–—−]/g,'-').trim();
+  const fp=clean.replace(/[\s।॥|,.;:!?-]+/g,'');
+  const anchors=['कालाभ्राभां','मौलि','पूरयन्तीं','जयाख्यां','त्रिदश'];
+  if(anchors.every(a=>fp.includes(a)) && clean!==JAYA_DURGA_DHYAN)
+    return {text:JAYA_DURGA_DHYAN, note:'Restored the standard Jayā-Durgā dhyānam spelling and four pāda breaks for chanting.'};
+  return {text:clean, note:''};
+}
+function devToScript(dev, to){
+  if(to==='devanagari') return dev;
+  const base=SCRIPT_BASE[to]; if(!base) return dev;
+  let out='';
+  for(const ch of dev){
+    const cp=ch.codePointAt(0);
+    out += (cp>=0x0900 && cp<=0x097F) ? String.fromCodePoint(cp-0x0900+base) : ch;
+  }
+  return out;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   2. PHONEMIC PARSE & SCANSION
+   ══════════════════════════════════════════════════════════════════ */
+const V_IND = {
+ 'अ':['a',0],'आ':['ā',1],'इ':['i',0],'ई':['ī',1],
+ 'उ':['u',0],'ऊ':['ū',1],'ऋ':['ṛ',0],'ॠ':['ṝ',1],
+ 'ऌ':['ḷ',0],'ॡ':['ḹ',1],'ए':['e',1],'ऐ':['ai',1],
+ 'ओ':['o',1],'औ':['au',1],'ऍ':['e',1],'ऎ':['e',1],
+ 'ऑ':['o',1],'ऒ':['o',1]
+};
+const V_MAT = {
+ 'ा':['ā',1],'ि':['i',0],'ी':['ī',1],'ु':['u',0],
+ 'ू':['ū',1],'ृ':['ṛ',0],'ॄ':['ṝ',1],'ॢ':['ḷ',0],
+ 'ॣ':['ḹ',1],'े':['e',1],'ै':['ai',1],'ो':['o',1],'ौ':['au',1],
+ 'ॅ':['e',1],'ॆ':['e',1],'ॉ':['o',1],'ॊ':['o',1]
+};
+const C_MAP = {
+ 'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ',
+ 'च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ',
+ 'ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ',
+ 'त':'t','थ':'th','द':'d','ध':'dh','न':'n','ऩ':'n',
+ 'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m',
+ 'य':'y','र':'r','ऱ':'r','ल':'l','ळ':'ḷ','ऴ':'ḻ',
+ 'व':'v','श':'ś','ष':'ṣ','स':'s','ह':'h',
+ 'क़':'k','ख़':'kh','ग़':'g','ज़':'z','ड़':'ṛ','ढ़':'ṛh',
+ 'फ़':'f','य़':'y'
+};
+const BREAKERS = new Set([' ','\t','\n','\r','।','॥','|','।','॥',
+                          ',','.',';',':','!','?','-','–','—',' ']);
+const HARD = new Set(['।','॥','|','\n','\r']);
+
+function parseAtoms(dev){
+  const A=[]; let i=0;
+  const marks=()=>{                       // trailing anusvāra / visarga
+    while(i<dev.length){
+      const c=dev[i];
+      if(c===ANUSVARA||c===CANDRABINDU){ A.push({k:'M',s:'ṃ',i}); i++; }
+      else if(c===VISARGA){ A.push({k:'H',s:'ḥ',i}); i++; }
+      else break;
+    }
+  };
+  while(i<dev.length){
+    const c=dev[i];
+    if(c===NUKTA||c===AVAGRAHA||c==='‌'||c==='‍'){ i++; continue; }
+    if(c==='ॐ'){ A.push({k:'V',s:'o',long:1,i}); A.push({k:'M',s:'ṃ',i}); i++; continue; }
+    if(C_MAP[c]){
+      A.push({k:'C',s:C_MAP[c],i});
+      let j=i+1;
+      while(dev[j]===NUKTA) j++;
+      if(dev[j]===VIRAMA){ i=j+1; }
+      else if(V_MAT[dev[j]]){ const v=V_MAT[dev[j]]; A.push({k:'V',s:v[0],long:v[1],i:j}); i=j+1; marks(); }
+      else { A.push({k:'V',s:'a',long:0,i:j}); i=j; marks(); }
+      continue;
+    }
+    if(V_IND[c]){ const v=V_IND[c]; A.push({k:'V',s:v[0],long:v[1],i}); i++; marks(); continue; }
+    if(c===ANUSVARA||c===CANDRABINDU||c===VISARGA){ marks(); continue; }
+    if(BREAKERS.has(c)){ A.push({k:'B',s:c,i,hard:HARD.has(c)}); i++; continue; }
+    i++;                                   // digits, latin, unknown → ignore
+  }
+  return A;
+}
+
+function scan(dev){
+  const A=parseAtoms(dev), syl=[]; let onset=[];
+  for(const a of A){
+    if(a.k==='C') onset.push(a);
+    else if(a.k==='V'){
+      syl.push({onset:onset.slice(), vowel:a, marks:[], start:(onset[0]||a).i, brk:'', hard:false});
+      onset=[];
+    }
+    else if(a.k==='M'||a.k==='H'){ if(syl.length) syl[syl.length-1].marks.push(a); }
+    else if(a.k==='B'){ if(syl.length){ const s=syl[syl.length-1]; s.brk+=a.s; if(a.hard) s.hard=true; } }
+  }
+  const tail=onset.length;
+  syl.forEach((s,k)=>{
+    const nextOnset = (k+1<syl.length) ? syl[k+1].onset.length : tail;
+    s.w = (s.vowel.long || s.marks.length || nextOnset>=2) ? 'G' : 'L';
+    s.end = (k+1<syl.length) ? syl[k+1].start : dev.length;
+    s.raw  = dev.slice(s.start, s.end).replace(/[।॥|\n\r]+/g,' ');  // keep word spacing for speech
+    s.text = dev.slice(s.start, s.end).replace(/[\s।॥|,.;:!?–—-]+$/,'');
+    s.space = /[\s\n]/.test(s.brk) || s.hard;
+    s.iast = s.onset.map(o=>o.s).join('') + s.vowel.s + s.marks.map(m=>m.s).join('');
+    s.matra = s.w==='G' ? 2 : 1;
+  });
+  return syl;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   3. METERS
+   ══════════════════════════════════════════════════════════════════ */
+const GANA = {y:'LGG', m:'GGG', t:'GGL', r:'GLG', j:'LGL', b:'GLL', n:'LLL', s:'LLG', l:'L', g:'G'};
+const GNAME = {y:'ya',m:'ma',t:'ta',r:'ra',j:'ja',b:'bha',n:'na',s:'sa',l:'la',g:'ga'};
+function expand(code){ return code.split('').map(c=>GANA[c]).join(''); }
+function ganaWords(code){ return code.split('').map(c=>GNAME[c]).join('-'); }
+
+const METERS = [
+ {n:'Pramāṇikā',        d:'प्रमाणिका',        g:'jrlg'},
+ {n:'Indravajrā',       d:'इन्द्रवज्रा',      g:'ttjgg',   y:[5]},
+ {n:'Upendravajrā',     d:'उपेन्द्रवज्रा',    g:'jtjgg',   y:[5]},
+ {n:'Rathoddhatā',      d:'रथोद्धता',        g:'rnrlg'},
+ {n:'Svāgatā',          d:'स्वागता',          g:'rnbgg'},
+ {n:'Śālinī',           d:'शालिनी',          g:'mttgg',   y:[4,7]},
+ {n:'Dodhaka',          d:'दोधक',            g:'bbbgg'},
+ {n:'Vaṃśastha',        d:'वंशस्थ',           g:'jtjr'},
+ {n:'Indravaṃśā',       d:'इन्द्रवंशा',       g:'ttjr'},
+ {n:'Drutavilambita',   d:'द्रुतविलम्बित',    g:'nbbr'},
+ {n:'Bhujaṅgaprayāta',  d:'भुजङ्गप्रयात',     g:'yyyy'},
+ {n:'Toṭaka',           d:'तोटक',            g:'ssss'},
+ {n:'Praharṣiṇī',       d:'प्रहर्षिणी',        g:'mnjrg',  y:[3]},
+ {n:'Rucirā',           d:'रुचिरा',           g:'jbsjg',  y:[4]},
+ {n:'Vasantatilakā',    d:'वसन्ततिलका',      g:'tbjjgg',  y:[8]},
+ {n:'Mālinī',           d:'मालिनी',          g:'nnmyy',   y:[8]},
+ {n:'Mandākrāntā',      d:'मन्दाक्रान्ता',     g:'mbnttgg', y:[4,10]},
+ {n:'Śikhariṇī',        d:'शिखरिणी',         g:'ymnsblg', y:[6]},
+ {n:'Hariṇī',           d:'हरिणी',           g:'nsmrslg', y:[6,10]},
+ {n:'Pṛthvī',           d:'पृथ्वी',           g:'jsjsylg', y:[8]},
+ {n:'Śārdūlavikrīḍita', d:'शार्दूलविक्रीडित', g:'msjsttg', y:[12]},
+ {n:'Sragdharā',        d:'स्रग्धरा',         g:'mrbnyyy', y:[7,14]}
+].map(m=>({...m, p:expand(m.g), len:expand(m.g).length}));
+
+const ARDHASAMA = [
+ {n:'Viyoginī',      d:'वियोगिनी',    odd:'ssjg',  even:'sbrlg'},
+ {n:'Puṣpitāgrā',    d:'पुष्पिताग्रा', odd:'nnry',  even:'njjrg'},
+ {n:'Aupacchandasika',d:'औपच्छन्दसिक',odd:'ssjgg', even:'sbrlgg'}
+].map(m=>({...m, po:expand(m.odd), pe:expand(m.even)}));
+
+function cmp(pat, pad){                      // last syllable anceps
+  if(pat.length!==pad.length) return -1;
+  let diff=0;
+  for(let i=0;i<pat.length;i++){
+    if(i===pat.length-1) continue;
+    if(pat[i]!==pad[i]) diff++;
+  }
+  return diff;
+}
+
+function identify(padas){
+  const pats = padas.map(p=>p.map(s=>s.w).join(''));
+  const lens = pats.map(p=>p.length);
+  const eq = lens.every(l=>l===lens[0]);
+  const out = {padas, pats, lens};
+
+  /* ── pramāṇikā: 8 syllables but strictly alternating, so check before anuṣṭubh ── */
+  if(eq && lens[0]===8){
+    const PR=METERS.find(m=>m.n==='Pramāṇikā');
+    if(pats.every(p=>cmp(PR.p,p)===0))
+      return {...out, name:'Pramāṇikā', dev:'प्रमाणिका', type:'8 syllables × '+padas.length+' pādas',
+        conf:'exact', gana:ganaWords(PR.g), note:'Strictly alternating laghu–guru throughout — ja-ra-la-ga.'};
+  }
+
+  /* ── anuṣṭubh ── */
+  if(eq && lens[0]===8 && (padas.length===4||padas.length===2)){
+    const half = padas.length===2;
+    let ok=0, tot=0, faults=[];
+    pats.forEach((p,i)=>{
+      const odd = (i%2===0);
+      tot+=3;
+      if(p[4]==='L') ok++; else faults.push(`pāda ${i+1}: 5th should be laghu`);
+      if(p[5]==='G') ok++; else faults.push(`pāda ${i+1}: 6th should be guru`);
+      if(odd){ if(p[6]==='G') ok++; else faults.push(`pāda ${i+1}: 7th should be guru`); }
+      else   { if(p[6]==='L') ok++; else faults.push(`pāda ${i+1}: 7th should be laghu`); }
+    });
+    const pathya = (ok===tot);
+    return {...out, name:'Anuṣṭubh (Śloka)'+(half?' — half verse':''), dev:'अनुष्टुभ्',
+      type:`8 × ${padas.length} syllables`,
+      conf: pathya?'exact':(ok>=tot-2?'close':'close'),
+      note: pathya ? 'Pathyā — the 5th laghu, 6th guru and 7th (guru in odd pādas, laghu in even) all hold.'
+                   : 'Anuṣṭubh by syllable count. Deviations: '+faults.slice(0,3).join('; ')+
+                     (faults.length>3?` (+${faults.length-3} more)`:'')+'. Such variants are the vipulā forms.',
+      gana:'—'};
+  }
+
+  /* ── upajāti: every pāda is either indravajrā or upendravajrā ── */
+  if(eq && lens[0]===11 && padas.length>1){
+    const IV=METERS.find(m=>m.n==='Indravajrā'), UV=METERS.find(m=>m.n==='Upendravajrā');
+    const kinds = pats.map(p=> cmp(IV.p,p)===0 ? 'i' : (cmp(UV.p,p)===0 ? 'u' : null));
+    if(kinds.every(Boolean) && new Set(kinds).size>1){
+      return {...out, name:'Upajāti', dev:'उपजाति', type:'11 syllables × '+padas.length+' pādas',
+        conf:'exact', gana:'ta-ta-ja-ga-ga / ja-ta-ja-ga-ga',
+        note:'A mix of indravajrā and upendravajrā pādas — here '+
+             kinds.map((k,i)=>`${i+1}:${k==='i'?'indra':'upendra'}`).join(', ')+
+             '. Only the first syllable of each pāda varies.'};
+    }
+  }
+
+  /* ── samavṛtta ── */
+  if(eq){
+    let best=null;
+    for(const m of METERS){
+      if(m.len!==lens[0]) continue;
+      const d = pats.reduce((a,p)=>{ const c=cmp(m.p,p); return c<0?a+99:a+c; },0);
+      if(!best||d<best.d) best={m,d};
+    }
+    if(best && best.d===0){
+      const m=best.m;
+      return {...out, name:m.n, dev:m.d, type:`${m.len} syllables × ${padas.length} pādas`, conf:'exact',
+        gana:ganaWords(m.g),
+        note:`Gaṇa scheme ${ganaWords(m.g)}.` + (m.y?` Yati (caesura) after syllable ${m.y.join(' and ')}.`:'')};
+    }
+    if(best && best.d<=2){
+      const m=best.m;
+      return {...out, name:m.n+' (approx.)', dev:m.d, type:`${lens[0]} syllables × ${padas.length} pādas`,
+        conf:'close', gana:ganaWords(m.g),
+        note:`Closest match — ${best.d} syllable${best.d>1?'s':''} differ from the ideal ${ganaWords(m.g)} pattern. `+
+             `Check for a typo, a missing anusvāra, or a sandhi not written out.`};
+    }
+  }
+
+  /* ── ardhasama ── */
+  if(padas.length===4 && lens[0]===lens[2] && lens[1]===lens[3]){
+    for(const m of ARDHASAMA){
+      const d = cmp(m.po,pats[0])+cmp(m.pe,pats[1])+cmp(m.po,pats[2])+cmp(m.pe,pats[3]);
+      if(d>=0 && d<=1) return {...out, name:m.n, dev:m.d, type:'ardhasama — pādas alternate',
+        conf:d===0?'exact':'close', gana:`${ganaWords(m.odd)} / ${ganaWords(m.even)}`,
+        note:`Odd pādas ${ganaWords(m.odd)}, even pādas ${ganaWords(m.even)}.`};
+    }
+  }
+
+  /* ── āryā (mātrā-based) ── */
+  const mat = padas.map(p=>p.reduce((a,s)=>a+s.matra,0));
+  if(padas.length===4){
+    const near=(a,b)=>Math.abs(a-b)<=1;
+    if(near(mat[0],12)&&near(mat[1],18)&&near(mat[2],12)&&near(mat[3],15))
+      return {...out, name:'Āryā', dev:'आर्या', type:'mātrā meter', conf:'exact', gana:'—',
+        note:`Measured by mora, not syllables: ${mat.join(' + ')} mātrās (ideal 12 + 18 + 12 + 15).`};
+    if(near(mat[0],12)&&near(mat[1],18)&&near(mat[2],12)&&near(mat[3],18))
+      return {...out, name:'Gīti', dev:'गीति', type:'mātrā meter', conf:'exact', gana:'—',
+        note:`${mat.join(' + ')} mātrās (ideal 12 + 18 + 12 + 18).`};
+  }
+
+  return {...out, name: eq ? `Unidentified — ${lens[0]} syllables × ${padas.length}` : 'Unidentified',
+    dev:'', type: lens.join(' / ')+' syllables', conf:'none', gana:'—',
+    note: eq ? 'Syllable count is regular but the guru–laghu pattern matches no meter in the table. It may be a rarer vṛtta, or the text may need a correction.'
+             : 'Pādas are of unequal length. If the daṇḍas or line breaks are missing or misplaced, add them and try again.'};
+}
+
+/* ── pāda segmentation ─────────────────────────────────────────── */
+function chunkBy(syl, marker){
+  const out=[]; let cur=[];
+  syl.forEach(s=>{ cur.push(s); if(marker(s)){ out.push(cur); cur=[]; } });
+  if(cur.length) out.push(cur);
+  return out.filter(c=>c.length);
+}
+function splitEvenly(arr,n){
+  if(n<1 || arr.length%n!==0) return null;
+  const k=arr.length/n;
+  if(k<8||k>26) return null;              // no meter here has pādas outside this range
+  const out=[];
+  for(let i=0;i<n;i++) out.push(arr.slice(i*k,(i+1)*k));
+  return out;
+}
+function score(cand){
+  if(!cand||!cand.length) return -1e9;
+  const r=identify(cand);
+  let sc = r.conf==='exact'?100:(r.conf==='close'?55:0);
+  if(cand.length===4) sc+=12; else if(cand.length===2) sc+=3;
+  const lens=cand.map(c=>c.length);
+  if(lens.every(l=>l===lens[0])) sc+=8;
+  if(lens.some(l=>l<8||l>26)) sc-=40;     // fragments shorter than a pāda
+  return sc;
+}
+function segment(syl){
+  const hard = chunkBy(syl, s=>s.hard);
+  const cands=[];
+  if(hard.length>1) cands.push(hard);            // one pāda per daṇḍa / line
+  if(hard.length===2){                            // two lines, two pādas each
+    const h=hard.map(c=>splitEvenly(c,2));
+    if(h.every(Boolean)) cands.push([...h[0],...h[1]]);
+  }
+  if(hard.length<=1){
+    const all=syl;
+    cands.push([all]);                            // the whole thing is one pāda
+    [4,2].forEach(n=>{ const c=splitEvenly(all,n); if(c) cands.push(c); });
+  }
+  if(!cands.length) cands.push([syl]);
+  let best=cands[0],bs=score(cands[0]);
+  for(const c of cands.slice(1)){ const s=score(c); if(s>bs){bs=s;best=c;} }
+  return best;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   4. AUDIO — speech + drone
+   ══════════════════════════════════════════════════════════════════ */
+const synth = window.speechSynthesis;
+let voices=[], chosenVoice=null;
+const PREF = ['sa-IN','sa','hi-IN','mr-IN','ne-NP','kn-IN','bn-IN','gu-IN','ta-IN','te-IN','ml-IN','pa-IN','or-IN'];
+
+function loadVoices(){
+  voices = synth ? synth.getVoices() : [];
+  const sel=document.getElementById('voice');
+  if(!voices.length){ sel.innerHTML='<option>No voices found</option>'; return; }
+  const rank=v=>{ const i=PREF.findIndex(p=>v.lang.toLowerCase().startsWith(p.toLowerCase())); return i<0?99:i; };
+  const sorted=[...voices].sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name));
+  sel.innerHTML = sorted.map(v=>{
+    const good = rank(v)<99 ? ' ✓' : '';
+    return `<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${v.name} — ${v.lang}${good}</option>`;
+  }).join('');
+  chosenVoice = sorted[0];
+  sel.value = chosenVoice.voiceURI;
+  if(rank(sorted[0])===99)
+    setStatus('No Indic voice found on this device. Chanting will use the default voice — install a Hindi voice in your system speech settings for much better pronunciation.', true);
+}
+if(synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
+document.getElementById('voice').onchange = e=>{
+  chosenVoice = voices.find(v=>v.voiceURI===e.target.value) || null;
+};
+
+let msPerMatra = 250;                       // self-calibrating
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+function speak(text, rate, pitch){
+  return new Promise(resolve=>{
+    if(!synth || !text.trim()){ resolve(0); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    if(chosenVoice){ u.voice=chosenVoice; u.lang=chosenVoice.lang; }
+    u.rate = Math.max(0.1,Math.min(2,rate));
+    u.pitch = Math.max(0,Math.min(2,pitch));
+    u.volume = 1;
+    const t0 = performance.now();
+    let done=false;
+    const fin = ()=>{ if(done) return; done=true; clearTimeout(guard); resolve(performance.now()-t0); };
+    u.onend = fin; u.onerror = fin;
+    const guard = setTimeout(fin, 20000);
+    synth.speak(u);
+  });
+}
+
+/* drone */
+let actx=null, droneNodes=null, droneGain=null;
+const KEYS = [['C',130.81],['C♯',138.59],['D',146.83],['D♯',155.56],['E',164.81],['F',174.61],
+              ['F♯',185.00],['G',196.00],['G♯',207.65],['A',220.00],['A♯',233.08],['B',246.94]];
+(function(){ const s=document.getElementById('droneKey');
+  s.innerHTML=KEYS.map(([n,f],i)=>`<option value="${f}"${n==='D'?' selected':''}>Sa = ${n}</option>`).join(''); })();
+
+function ensureCtx(){ if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==='suspended') actx.resume(); return actx; }
+
+function startDrone(level){
+  const ctx=ensureCtx();
+  if(droneNodes){ droneGain.gain.setTargetAtTime(level,ctx.currentTime,.4); return; }
+  const f = parseFloat(document.getElementById('droneKey').value);
+  droneGain = ctx.createGain(); droneGain.gain.value=0;
+  const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1400; lp.Q.value=.5;
+  lp.connect(droneGain); droneGain.connect(ctx.destination);
+  const spec=[[f,.50,'sine'],[f,.22,'triangle'],[f*1.5,.26,'sine'],[f*2,.16,'sine'],[f*3,.05,'sine']];
+  droneNodes = spec.map(([freq,g,type],i)=>{
+    const o=ctx.createOscillator(); o.type=type; o.frequency.value=freq;
+    o.detune.value = (i%2?4:-4);
+    const gn=ctx.createGain(); gn.gain.value=g;
+    // slow shimmer
+    const lfo=ctx.createOscillator(); lfo.frequency.value=.07+i*.017;
+    const lg=ctx.createGain(); lg.gain.value=g*.28;
+    lfo.connect(lg); lg.connect(gn.gain); lfo.start();
+    o.connect(gn); gn.connect(lp); o.start();
+    return [o,lfo];
+  });
+  droneGain.gain.setTargetAtTime(level, ctx.currentTime, 1.2);
+}
+function stopDrone(){
+  if(!droneNodes) return;
+  const ctx=actx, t=ctx.currentTime;
+  droneGain.gain.setTargetAtTime(0,t,.5);
+  const nodes=droneNodes; droneNodes=null;
+  setTimeout(()=>nodes.forEach(([o,l])=>{try{o.stop();l.stop();}catch(e){}}),2500);
+}
+function droneLevel(){ return parseInt(document.getElementById('drone').value,10)/10*0.09; }
+
+/* ══════════════════════════════════════════════════════════════════
+   4b. VĀGDHENU BACKEND — the real chant model, running locally
+   ══════════════════════════════════════════════════════════════════ */
+/* Our meter names → the reference-bank keys the model chants against. */
+const BANK_METER = {
+ 'Anuṣṭubh (Śloka)':'anuṣṭubh', 'Anuṣṭubh (Śloka) — half verse':'anuṣṭubh',
+ 'Pramāṇikā':'pramāṇikā', 'Upajāti':'upajāti', 'Indravajrā':'indravajrā',
+ 'Upendravajrā':'upendravajrā', 'Vaṃśastha':'vaṃśastha', 'Indravaṃśā':'indravaṃśā',
+ 'Rathoddhatā':'rathoddhatā', 'Śālinī':'śālinī', 'Drutavilambita':'drutavilambita',
+ 'Bhujaṅgaprayāta':'bhujaṅgaprayāta', 'Mālinī':'mālinī',
+ 'Śārdūlavikrīḍita':'śārdūlavikrīḍita', 'Sragdharā':'sragdharā',
+ 'Vasantatilakā':'vasantatilakā'
+};
+const API = location.port==='8971' ? '' : 'http://127.0.0.1:8971';
+let backend = {ready:false, booting:false, device:null, meters:[]};
+
+async function probeBackend(){
+  const el=$('backend');
+  try{
+    const r = await fetch(API+'/api/health',{cache:'no-store'});
+    const h = await r.json();
+    backend = {ready:!!h.ready, booting:!!h.booting, device:h.device, meters:h.meters||[], error:h.error};
+    if(h.ready){
+      el.innerHTML = `<span class="dot ok"></span>Vāgdhenu is running locally on <b>${h.device.toUpperCase()}</b> · `+
+        `${h.meters.length} meters in the reference bank · unlimited, offline.`;
+      el.className='status';
+    } else if(h.booting){
+      el.innerHTML = `<span class="dot warm"></span>Vāgdhenu is warming up (loading the model)…`;
+      el.className='status'; setTimeout(probeBackend, 4000);
+    } else {
+      el.innerHTML = `<span class="dot off"></span>Vāgdhenu server reachable but the model failed to load: ${h.error||'unknown'}`;
+      el.className='status err'; $('engD').checked=true;
+    }
+  }catch(e){
+    backend.ready=false;
+    el.innerHTML = `<span class="dot off"></span>Local Vāgdhenu server not running — using the device voice. `+
+      `Start it with <code>cd ~/vagdhenu-local && source .venv/bin/activate && PYTHONPATH=BigVGAN python serve_local.py</code>`;
+    el.className='status';
+    $('engD').checked=true;
+  }
+}
+
+const sleepMs = ms => new Promise(r=>setTimeout(r,ms));
+
+/* If the server altered the text before synthesising, say so plainly and offer the change. */
+function showCorrections(notes, serverText, sentText){
+  const box=$('corrections');
+  const changed = serverText && sentText && serverText.trim()!==sentText.trim();
+  if((!notes||!notes.length) && !changed){ box.hidden=true; box.innerHTML=''; return; }
+  const list=(notes||[]).map(n=>`<li>${n}</li>`).join('');
+  box.hidden=false;
+  box.innerHTML =
+    `<b>The text was adjusted before chanting.</b>`+
+    (list?`<ul style="margin:6px 0 6px 18px">${list}</ul>`:'')+
+    (changed?`<div class="pre">${serverText.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>
+      <button class="btn ghost" id="acceptFix" style="margin-top:8px">Use this text in the box above</button>`:'');
+  if(changed) $('acceptFix').onclick = ()=>{ $('input').value=serverText; analyse(); box.hidden=true; };
+}
+
+/* Ask the server for a chant; resolves to an audio URL. Cached renders come back instantly. */
+async function vagdhenuRender(text, meterName, onMsg){
+  const meter = BANK_METER[meterName] || 'auto';
+  const r = await fetch(API+'/api/chant',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text, meter, seed:50})});
+  const j = await r.json();
+  if(!r.ok) throw new Error(j.error||'render request failed');
+  // The server may tidy the pasted text before synthesis. Never let that happen silently —
+  // show exactly what it changed, and what is actually being chanted.
+  showCorrections(j.corrections, j.text, text);
+  if(j.status==='done'){ onMsg&&onMsg('cached', j); return API+'/api/audio/'+j.id+'.wav'; }
+  onMsg&&onMsg('queued', j);
+  let misses=0;
+  for(let i=0;i<3000;i++){
+    await sleepMs(1200);
+    if(!playing) throw new Error('cancelled');
+    let s;
+    try{
+      const resp = await fetch(API+'/api/status/'+j.id,{cache:'no-store'});
+      s = await resp.json();
+    }catch(e){
+      // The server may be restarting. Ride it out rather than failing the whole chant.
+      if(++misses>20) throw new Error('lost contact with the Vāgdhenu server — is it still running?');
+      onMsg&&onMsg('reconnecting', {elapsed:0});
+      continue;
+    }
+    misses=0;
+    if(s.status==='done'){ onMsg&&onMsg('done', s); return API+'/api/audio/'+j.id+'.wav'; }
+    if(s.status==='error') throw new Error(s.error||'render failed');
+    if(s.status==='unknown')
+      throw new Error('the server restarted and lost this render — press Chant again');
+    onMsg&&onMsg(s.status, s);
+  }
+  throw new Error('timed out');
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   5. STATE + RENDER
+   ══════════════════════════════════════════════════════════════════ */
+let STATE = {dev:'', syl:[], padas:[], result:null};
+let playing=false, keepAlive=null;
+
+const $ = id=>document.getElementById(id);
+function setStatus(msg, err){ const s=$('status'); s.textContent=msg||''; s.className='status'+(err?' err':''); }
+
+function analyse(){
+  const raw = $('input').value.trim();
+  if(!raw){ setStatus('Paste a verse first.'); return false; }
+  const converted = toDevanagari(raw);
+  const prepared = prepareChantText(converted.dev);
+  const dev = prepared.text, from = converted.from;
+  if(prepared.note) $('input').value=dev;
+  const syl = scan(dev);
+  if(syl.length<2){ setStatus('Could not read any syllables — is this Sanskrit text?', true); return false; }
+  const padas = segment(syl);
+  const result = identify(padas);
+  STATE = {dev, syl, padas, result, from};
+  render();
+  setStatus(prepared.note || (from==='devanagari' ? '' : `Read as ${from} → normalised to Devanāgarī.`));
+  return true;
+}
+
+function render(){
+  const r=STATE.result;
+  $('resultCard').hidden=false; $('verseCard').hidden=false;
+  $('mName').textContent = r.name;
+  $('mDev').textContent = r.dev||'';
+  $('mNote').textContent = r.note||'';
+  $('mConf').innerHTML = `<span class="conf ${r.conf}">${
+    r.conf==='exact'?'exact match':r.conf==='close'?'near match':'no match'}</span>`;
+  const totMatra = STATE.syl.reduce((a,s)=>a+s.matra,0);
+  $('mKv').innerHTML = [
+    ['Pādas', STATE.padas.length],
+    ['Syllables', STATE.syl.length+' ('+r.lens.join('+')+')'],
+    ['Mātrās', totMatra],
+    ['Gaṇas', r.gana&&r.gana!=='—' ? `<span class="gana">${r.gana}</span>` : '—']
+  ].map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('');
+
+  const showR = $('showRoman').checked;
+  const sc = $('scriptOut').value;
+  $('verse').innerHTML = STATE.padas.map((p,pi)=>{
+    const last=p.length-1;
+    const chips = p.map((s,si)=>{
+      const txt = sc==='iast' ? s.iast : devToScript(s.text, sc);
+      return `<span class="syl ${s.w}${si===last?' anceps':''}" data-p="${pi}" data-s="${si}">
+        <span class="d">${txt||'·'}</span>
+        <span class="w">${s.w}</span>
+        ${showR&&sc!=='iast'?`<span class="r">${s.iast}</span>`:''}</span>`;
+    }).join('');
+    const pat = p.map(s=>s.w).join('');
+    return `<div class="pada" data-p="${pi}"><span class="num">${pi+1}</span>
+      <div class="syls">${chips}</div>
+      <div class="pmeta">${pat}  ·  ${p.length} akṣara  ·  ${p.reduce((a,s)=>a+s.matra,0)} mātrā</div></div>
+      <div class="iast">${p.map(s=>s.iast+(s.space?' ':'')).join('').trim()}${p[last].hard?' ॥':''}</div>`;
+  }).join('');
+
+  document.querySelectorAll('.syl').forEach(el=>{
+    el.title = 'Chant this pāda on its own';
+    el.onclick = ()=>{ if(!playing) play(parseInt(el.dataset.p,10)); };
+  });
+}
+
+function highlight(pi, si){
+  document.querySelectorAll('.syl.on').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.pada.active').forEach(e=>e.classList.remove('active'));
+  if(pi==null) return;
+  const pad = document.querySelector(`.pada[data-p="${pi}"]`);
+  if(pad) pad.classList.add('active');
+  if(si==null) return;
+  const el = document.querySelector(`.syl[data-p="${pi}"][data-s="${si}"]`);
+  if(el) el.classList.add('on');
+}
+
+/* group a pāda's syllables into words (by whitespace breaks) */
+function words(pada){
+  const out=[]; let cur=[];
+  pada.forEach(s=>{ cur.push(s); if(/[\s\n]/.test(s.brk)||s.hard){ out.push(cur); cur=[]; } });
+  if(cur.length) out.push(cur);
+  return out;
+}
+
+async function speakGroup(pi, group, offset, rate, pitch){
+  const text = group.map(s=>s.raw).join('').trim();
+  const totM = group.reduce((a,s)=>a+s.matra,0) || 1;
+  const est = Math.max(200, totM * msPerMatra / rate);
+  // Walk the highlight across the group while it speaks, weighted by mātrā.
+  // A timer rather than rAF, so it keeps running when the tab is not in front.
+  const t0=performance.now();
+  highlight(pi, offset);
+  const timer = setInterval(()=>{
+    const el = (performance.now()-t0)/est;
+    let acc=0, idx=group.length-1;
+    for(let i=0;i<group.length;i++){ acc+=group[i].matra/totM; if(el<=acc){ idx=i; break; } }
+    highlight(pi, offset+idx);
+  }, 55);
+  const dur = await speak(text, rate, pitch);
+  clearInterval(timer);
+  if(dur>250 && totM>0) msPerMatra = 0.75*msPerMatra + 0.25*(dur*rate/totM);
+  return dur;
+}
+
+const verseText = ()=>STATE.padas.map(p=>p.map(s=>s.raw).join('').trim()).join('\n');
+const padaText  = i =>STATE.padas[i].map(s=>s.raw).join('').trim();
+
+/* total mātrā across the segments, allowing for the model's inter-pāda breath */
+function segMatra(segs){
+  let t=0;
+  segs.forEach((sg,i)=>{ sg.syls.forEach(s=>t+=s.matra); if(i<segs.length-1) t+=2.5; });
+  return t;
+}
+
+/* Play a rendered wav once, walking the syllable highlight across it by mātrā weight. */
+function playAudioOnce(url, segs, rate){
+  return new Promise((resolve,reject)=>{
+    const a=$('chantAudio');
+    if(a.src!==url) a.src=url;
+    a.loop=false; a.currentTime=0;
+    try{ a.preservesPitch=true; a.mozPreservesPitch=true; a.webkitPreservesPitch=true; }catch(e){}
+    a.playbackRate=rate;
+    const tot=segMatra(segs);
+    const timer=setInterval(()=>{
+      if(!a.duration||!isFinite(a.duration)) return;
+      const f=a.currentTime/a.duration;
+      let acc=0, hit=false;
+      for(let i=0;i<segs.length && !hit;i++){
+        const sg=segs[i];
+        for(let k=0;k<sg.syls.length;k++){
+          acc+=sg.syls[k].matra/tot;
+          if(f<=acc){ highlight(sg.pi, sg.off+k); hit=true; break; }
+        }
+        if(!hit && i<segs.length-1) acc+=2.5/tot;
+      }
+    },60);
+    const done=()=>{ clearInterval(timer); a.onended=null; a.onerror=null; };
+    a.onended=()=>{ done(); resolve(); };
+    a.onerror=()=>{ done(); reject(new Error('audio failed to load')); };
+    a.play().catch(e=>{ done(); reject(e); });
+  });
+}
+
+async function playVagdhenu(padaIdx){
+  playing=true; $('chant').disabled=true; $('stop').disabled=false;
+  const lvl=droneLevel(); if(lvl>0) startDrone(lvl);
+  const single = (typeof padaIdx==='number');
+  const text = single ? padaText(padaIdx) : verseText();
+  const segs = single ? [{pi:padaIdx, off:0, syls:STATE.padas[padaIdx]}]
+                      : STATE.padas.map((p,i)=>({pi:i, off:0, syls:p}));
+  const bar=$('renderBar'), msg=$('renderMsg'), pb=$('progBar');
+  bar.hidden=false; pb.className='bar indet'; pb.style.width='';
+  msg.textContent='Asking Vāgdhenu…';
+  try{
+    const url = await vagdhenuRender(text, STATE.result.name, (st,info)=>{
+      if(st==='cached')            msg.textContent='Already rendered — playing from cache.';
+      else if(st==='queued')       msg.textContent='Queued…';
+      else if(st==='reconnecting') msg.textContent='Reconnecting to the Vāgdhenu server…';
+      else if(st==='rendering') msg.textContent=
+        `Vāgdhenu is chanting this ${single?'pāda':'verse'}… ${Math.round(info.elapsed||0)}s. `+
+        `This happens once — afterwards it replays instantly.`;
+    });
+    pb.className='bar'; pb.style.width='100%';
+    msg.textContent = single ? `Chanting pāda ${padaIdx+1}.` : 'Chanting.';
+    const r=parseFloat($('rate').value);
+    const spd=Math.max(0.6,Math.min(1.4, r<0.7?0.8:r));   // time-stretch, pitch preserved
+    const verseRep=parseInt($('verseRep').value,10);
+    const loop=$('loop').checked;
+    const gap=parseInt($('gap').value,10);
+    do{
+      for(let v=0; v<verseRep && playing; v++){
+        await playAudioOnce(url, segs, spd);
+        if(!playing) break;
+        if(v<verseRep-1 || loop) await sleep(Math.max(400, gap*2));
+      }
+    } while(loop && playing);
+  }catch(e){
+    const m=String(e.message||e);
+    if(m!=='cancelled'){ msg.textContent='Could not render: '+m; return finishSoon(); }
+  }
+  finish();
+}
+function finishSoon(){ setTimeout(finish, 3500); }
+
+async function play(startPada){
+  if(playing) return;
+  if(!STATE.padas.length && !analyse()) return;
+  if($('engV').checked && backend.ready) return playVagdhenu(startPada);
+  return playDevice(startPada);
+}
+
+async function playDevice(startPada){
+  playing=true;
+  $('chant').disabled=true; $('stop').disabled=false;
+  const lvl=droneLevel(); if(lvl>0) startDrone(lvl);
+  // Chrome pauses long queues — nudge it
+  keepAlive = setInterval(()=>{ if(synth && synth.speaking) { synth.pause(); synth.resume(); } }, 9000);
+
+  const mode = $('mode').value;
+  const baseRate = parseFloat($('rate').value);
+  const basePitch = parseFloat($('pitch').value);
+  const gap = parseInt($('gap').value,10);
+  const padaRep = parseInt($('padaRep').value,10);
+  const verseRep = parseInt($('verseRep').value,10);
+  const loop = $('loop').checked;
+  const svara = $('svara').checked;
+  const CONTOUR = [1.00, 0.94, 1.02, 0.86];
+
+  const from = startPada||0;
+  try{
+    do{
+      for(let v=0; v<verseRep && playing; v++){
+        for(let pi=from; pi<STATE.padas.length && playing; pi++){
+          const pada = STATE.padas[pi];
+          const pitch = basePitch * (svara ? CONTOUR[pi % 4] : 1);
+          for(let rep=0; rep<padaRep && playing; rep++){
+            if(mode==='sloka'){
+              await speakGroup(pi, pada, 0, baseRate, pitch);
+            } else if(mode==='word'){
+              let off=0;
+              for(const w of words(pada)){
+                if(!playing) break;
+                await speakGroup(pi, w, off, baseRate, pitch);
+                off+=w.length; await sleep(140);
+              }
+            } else {
+              for(let si=0; si<pada.length && playing; si++){
+                await speakGroup(pi, [pada[si]], si, baseRate*0.9, pitch);
+                await sleep(90);
+              }
+            }
+            if(!playing) break;
+            await sleep(rep<padaRep-1 ? Math.max(220,gap*0.6) : gap);
+          }
+        }
+        if(playing && (v<verseRep-1 || loop)) await sleep(Math.max(600, gap*2));
+      }
+    } while(loop && playing);
+  } finally { finish(); }
+}
+
+function finish(){
+  playing=false;
+  if(synth) synth.cancel();
+  const a=$('chantAudio'); if(a){ try{ a.pause(); }catch(e){} }
+  clearInterval(keepAlive);
+  stopDrone();
+  highlight(null);
+  $('chant').disabled=false; $('stop').disabled=true;
+  $('renderBar').hidden=true;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   6. LIBRARY
+   ══════════════════════════════════════════════════════════════════ */
+const LKEY='slokamitra.library.v1';
+const loadLib = ()=>{ try{ return JSON.parse(localStorage.getItem(LKEY))||[]; }catch(e){ return []; } };
+const saveLib = l => localStorage.setItem(LKEY, JSON.stringify(l));
+
+function renderLib(){
+  const lib=loadLib(), el=$('lib');
+  if(!lib.length){ el.innerHTML='<p class="note">Nothing saved yet. Analyse a verse and press ☆ Save — there is no limit on how many you keep.</p>'; return; }
+  el.innerHTML = lib.map((it,i)=>`<div class="item">
+      <span class="t" data-i="${i}" title="Load">${it.title}</span>
+      <span class="m">${it.meter||''}</span>
+      <button data-del="${i}" title="Delete">✕</button></div>`).join('');
+  el.querySelectorAll('.t').forEach(t=>t.onclick=()=>{
+    $('input').value = loadLib()[t.dataset.i].text; analyse();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const l=loadLib(); l.splice(b.dataset.del,1); saveLib(l); renderLib();
+  });
+}
+
+$('save').onclick = ()=>{
+  if(!STATE.syl.length && !analyse()) return;
+  const first = STATE.padas[0].map(s=>s.text).join('').slice(0,42);
+  const title = prompt('Name this verse:', first);
+  if(title===null) return;
+  const lib=loadLib();
+  lib.unshift({title:title.trim()||first, text:$('input').value, meter:STATE.result.name, ts:Date.now()});
+  saveLib(lib); renderLib(); setStatus('Saved to library.');
+};
+$('exportLib').onclick = ()=>{
+  const blob=new Blob([JSON.stringify(loadLib(),null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='sloka-mitra-library.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$('importLib').onclick = ()=>$('fileIn').click();
+$('fileIn').onchange = e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+      const inc=JSON.parse(r.result);
+      if(!Array.isArray(inc)) throw 0;
+      saveLib([...inc, ...loadLib()]); renderLib(); setStatus(`Imported ${inc.length} verses.`);
+    }catch(err){ setStatus('That file could not be read as a library export.', true); } };
+  r.readAsText(f); e.target.value='';
+};
+
+/* ══════════════════════════════════════════════════════════════════
+   7. SAMPLES
+   ══════════════════════════════════════════════════════════════════ */
+const SAMPLES = [
+ {t:'Devī Māhātmyam — refrain', v:'या देवी सर्वभूतेषु विष्णुमायेति शब्दिता।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥'},
+ {t:'Devī Māhātmyam — cetanā', v:'या देवी सर्वभूतेषु चेतनेत्यभिधीयते।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥'},
+ {t:'Nārāyaṇī Stuti', v:'सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके।\nशरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते॥'},
+ {t:'Sṛṣṭi-sthiti', v:'सृष्टिस्थितिविनाशानां शक्तिभूते सनातनि।\nगुणाश्रये गुणमये नारायणि नमोऽस्तु ते॥'},
+ {t:'Śārdūlavikrīḍita', v:'या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता।'},
+ {t:'Mandākrāntā', v:'कश्चित्कान्ताविरहगुरुणा स्वाधिकारात्प्रमत्तः।'},
+ {t:'Bhujaṅgaprayāta', v:'मनोबुद्ध्यहङ्कारचित्तानि नाहम्।'},
+ {t:'IAST input', v:'yā devī sarvabhūteṣu śaktirūpeṇa saṃsthitā।'}
+];
+$('samples').innerHTML = SAMPLES.map((s,i)=>`<button data-i="${i}">${s.t}</button>`).join('');
+$('samples').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  $('input').value = SAMPLES[b.dataset.i].v; analyse();
+});
+
+/* meter reference table */
+$('meterTable').innerHTML =
+ '<tr><th>Meter</th><th>Devanāgarī</th><th>Akṣara</th><th>Gaṇas</th><th>Pattern</th></tr>' +
+ '<tr><td>Anuṣṭubh (Śloka)</td><td>अनुष्टुभ्</td><td>8</td><td>—</td><td class="p">5th L · 6th G · 7th G/L</td></tr>' +
+ METERS.map(m=>`<tr><td>${m.n}</td><td>${m.d}</td><td>${m.len}</td><td>${ganaWords(m.g)}</td><td class="p">${m.p}</td></tr>`).join('') +
+ ARDHASAMA.map(m=>`<tr><td>${m.n}</td><td>${m.d}</td><td>${m.po.length}/${m.pe.length}</td><td>${ganaWords(m.odd)} / ${ganaWords(m.even)}</td><td class="p">${m.po} / ${m.pe}</td></tr>`).join('') +
+ '<tr><td>Āryā</td><td>आर्या</td><td>mātrā</td><td>—</td><td class="p">12 + 18 + 12 + 15 mātrā</td></tr>';
+
+/* ══════════════════════════════════════════════════════════════════
+   8. RECORDING
+   ══════════════════════════════════════════════════════════════════ */
+let mediaRec=null, chunks=[], recURL=null;
+$('rec').onclick = async ()=>{
+  if(mediaRec && mediaRec.state==='recording'){
+    mediaRec.stop(); return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[]; mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = e=>{ if(e.data.size) chunks.push(e.data); };
+    mediaRec.onstop = ()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      if(recURL) URL.revokeObjectURL(recURL);
+      recURL = URL.createObjectURL(new Blob(chunks,{type:mediaRec.mimeType}));
+      const a=$('recAudio'); a.src=recURL; a.hidden=false;
+      $('rec').innerHTML='● Record'; $('recPlay').disabled=false;
+      $('recStatus').innerHTML='Recorded. Play it back against the chant.';
+    };
+    mediaRec.start();
+    $('rec').innerHTML='<span class="rec-dot blink"></span>Stop recording';
+    $('recStatus').innerHTML='Recording…';
+  }catch(e){
+    $('recStatus').innerHTML='Microphone not available (permission denied or unsupported).';
+  }
+};
+$('recPlay').onclick = ()=>{ const a=$('recAudio'); a.currentTime=0; a.play(); };
+
+/* ══════════════════════════════════════════════════════════════════
+   9. WIRING
+   ══════════════════════════════════════════════════════════════════ */
+$('chant').onclick = ()=>{ if(analyse()||STATE.padas.length) play(); };
+[...document.getElementsByName('eng')].forEach(r=>r.onchange=()=>{
+  if(r.value==='vagdhenu' && r.checked && !backend.ready) probeBackend();
+});
+$('stop').onclick = finish;
+$('analyze').onclick = analyse;
+$('clear').onclick = ()=>{ $('input').value=''; $('resultCard').hidden=true; $('verseCard').hidden=true;
+                           STATE={dev:'',syl:[],padas:[],result:null}; setStatus(''); };
+$('showRoman').onchange = ()=>{ if(STATE.syl.length) render(); };
+$('scriptOut').onchange = ()=>{ if(STATE.syl.length) render(); };
+
+const bindRange=(id,out,fmt)=>{ const r=$(id),o=$(out);
+  const upd=()=>o.textContent=fmt(r.value); r.oninput=upd; upd(); };
+bindRange('rate','rateV',v=>parseFloat(v).toFixed(2)+'×');
+bindRange('pitch','pitchV',v=>parseFloat(v).toFixed(2));
+bindRange('gap','gapV',v=>v+' ms');
+bindRange('padaRep','prV',v=>v+'×');
+bindRange('verseRep','vrV',v=>v+'×');
+bindRange('drone','droneV',v=>v==='0'?'off':v+'/10');
+$('drone').addEventListener('input',()=>{
+  const l=droneLevel();
+  if(l<=0) stopDrone(); else startDrone(l);
+});
+$('droneKey').onchange = ()=>{ if(droneNodes){ stopDrone(); setTimeout(()=>{ const l=droneLevel(); if(l>0) startDrone(l); },300);} };
+
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT') {
+    if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); $('chant').click(); }
+    return;
+  }
+  if(e.code==='Space'){ e.preventDefault(); playing?finish():$('chant').click(); }
+  if(e.key==='Escape') finish();
+});
+window.addEventListener('beforeunload',()=>{ if(synth) synth.cancel(); });
+
+renderLib();
+probeBackend();
+$('input').value = SAMPLES[0].v;
+analyse();
+</script>
+</body>
+</html>
